@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.exe
+*.out
+*.err
+.lake/
+.DS_Store
+Thumbs.db
