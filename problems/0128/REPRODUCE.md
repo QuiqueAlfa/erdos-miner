@@ -1,33 +1,33 @@
 # Reproduction Guide — Erdős Problem #128
 
-The proofs of Theorems 1 and 2, the sharp $9/5$ five-mass inequality, and the Mycielski separation example in [`PROOF.md`](PROOF.md) are completely analytical and do not depend on computer output. The two standalone Python scripts below provide exact rational/integer checks of the algebraic identities, worst-case ratios, and weighted-graph falsification controls.
+All proofs in [`DENSITY_AND_PETERSEN.md`](DENSITY_AND_PETERSEN.md) and [`PROOF.md`](PROOF.md) are completely analytical and self-contained. The five standard-library Python scripts below independently verify every algebraic inequality, table margin, discrete averaging identity, negative mutation control, and finite weighted-graph stress test in exact integer/`fractions.Fraction` arithmetic.
 
 ## Requirements
 
 - Python 3.10 or newer (tested on Python 3.13.1), **standard library only**.
 
-## 1. Exact Ten-Halves Identity & Linear Minimum Check (~0.1 s)
+## 1. Part II Checkers (Theorems A–D: Density $0.1985$, $n^2/2000$ Radius, Petersen)
+
+From `problems/0128/`:
+
+```bash
+python -I -B checks/check_density_c3.py
+python -I -B checks/verify_radio_c3.py
+python -I -B checks/verify_petersen_c3.py
+```
+
+- `checks/check_density_c3.py` (~0.1 s): verifies every exact rational inequality in Theorems A & B (`0.1985`, `1.991`, both rows of the reassignment table, all 381 grid points, pair-product counts, plus 4 negative controls and 4 mutation controls).
+- `checks/verify_radio_c3.py` (~1.0 s): verifies the $1/2000$ deletion-radius constants and stress controls.
+- `checks/verify_petersen_c3.py` (~0.8 s): verifies all Petersen graph combinatorial identities (cut lower bound $\ge 3$, 5-halves cost identity, absorption margins across all $k=0..3$ cases, and negative controls).
+
+## 2. Part I Checkers (Preserved for Submission `mpbdze`)
 
 From `problems/0128/`:
 
 ```bash
 python -I -B checks/verify_128.py
-```
-
-Verifies in exact `fractions.Fraction` arithmetic:
-- All 381 integer 5-tuples summing to 100 in $[18, 22]^5$ satisfy both the ten-halves averaging identity $\frac{1}{10}\sum s_i t_i = \frac{1}{50} - \frac{1}{10}\sum (s_i - 2/5)^2$ and the linear minimum bound $\min \text{cost} \le \frac{1}{50} - 0.0092(\max w - \min w)$.
-- Negative mutation control: moving partial fill mass from $i+2$ to $i-2$ changes the cost on an asymmetric tuple.
-- Exact rational checks of every numerical inequality in Theorem 1, Step 3–4, and Theorem 2.
-
-## 2. Exhaustive Five-Mass & Weighted-Graph Falsification Suite (~30 s)
-
-From `problems/0128/`:
-
-```bash
 python -I -B checks/stress_128.py
 ```
 
-Verifies in exact integer/`Fraction` arithmetic:
-- **Part 1:** Arbitrary-relabeling counterexample on a 1,000-vertex $C_5$ blow-up ($B = M = 1/5000$, demonstrating why reassignment is necessary).
-- **Part 2:** Exhaustive check of all $19^5 = 2{,}476{,}099$ integer 5-tuples in $[0,18]^5$ for $b^2 \le 2P$ (0 counterexamples; max ratio $b^2/(2P) = 9/10$ attained at $(1,1,1,1,1)$, matching the sharp $9/5$ lemma).
-- **Part 3:** Exhaustive check of $1{,}873{,}890$ triangle-free weighted graphs with 1–3 extra vertices ($0 < M \le 10^{-4}$): 0 violations of $11 B' \le M'$ (max observed ratio $3/161$), plus cycle and triangle sanity controls.
+- `checks/verify_128.py` (~0.1 s): verifies all 381 integer 5-tuples summing to 100 in $[18, 22]^5$ and exact constants of Part I.
+- `checks/stress_128.py` (~30 s): exhaustive check of all $19^5 = 2{,}476{,}099$ integer 5-tuples in $[0,18]^5$ and $1{,}873{,}890$ weighted triangle-free graphs with 1–3 extra vertices.

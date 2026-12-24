@@ -13,7 +13,7 @@ Every entry in this repository contains:
 | Problem | Status | Summary | Directory |
 |---|---|---|---|
 | **Erdős #644** | Verified partial result | Explicit upper bounds on $f(k,r)$ for $r \in \{11, 12, 13, 14\}$ holding for all $k \ge 1$ (`0.635`, `0.605`, `0.580`, `0.555`), with exact rational polytope-covering certificates | [`problems/0644/`](problems/0644/) |
-| **Erdős #128** ($250) | Verified partial result | Explicit unilateral & deletion-distance local stability around $C_5$ ($M \le 1/5000$ without $B$-bound, linear margin $\beta \le 1/50 - 0.001M' - 0.00009R$, and $C_5$-homomorphism deletion radius $3 \times 10^{-5} n^2$ without balance or density assumptions) | [`problems/0128/`](problems/0128/) |
+| **Erdős #128** ($250) | Verified partial results | Global density threshold **$e(G) \ge 0.1985\,n^2 \Rightarrow \beta(G) \le 1/50$** (15× larger margin below $1/5$ than $0.1999$), pentagon degree-sum criterion ($\ge 1.991\,n$), $C_5$ deletion radius $n^2/2000$, and unilateral local stability around $C_5$ and the Petersen graph | [`problems/0128/`](problems/0128/) |
 
 ## Methodology & Verification Standards
 
