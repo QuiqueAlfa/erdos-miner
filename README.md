@@ -14,6 +14,7 @@ Every entry in this repository contains:
 |---|---|---|---|
 | **Erdős #644** | Verified partial result | Explicit upper bounds on $f(k,r)$ for $r \in \{11, 12, 13, 14\}$ holding for all $k \ge 1$ (`0.635`, `0.605`, `0.580`, `0.555`), with exact rational polytope-covering certificates | [`problems/0644/`](problems/0644/) |
 | **Erdős #128** ($250) | Verified partial results | Global density threshold **$e(G) \ge 0.1985\,n^2 \Rightarrow \beta(G) \le 1/50$** (15× larger margin below $1/5$ than $0.1999$), pentagon degree-sum criterion ($\ge 1.991\,n$), $C_5$ deletion radius $n^2/2000$, and unilateral local stability around $C_5$ and the Petersen graph | [`problems/0128/`](problems/0128/) |
+| **Erdős #668** | Verified partial results | Exact congruence classification of $H = K_3 \square K_3 \square K_3$ realizations (2 connected components), exact extensions for $n=28, 29, 30$ (2 isolated $H$-extensions + 1 isolated $W_7 \square D$ class with 85 contacts; 2 classes at $n=29$ with 89; $\ge 4$ classes at $n=30$ with 93), and conditional $C(28) \ge 3$ | [`problems/0668/`](problems/0668/) |
 
 ## Methodology & Verification Standards
 
